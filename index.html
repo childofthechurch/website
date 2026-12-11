@@ -216,6 +216,7 @@
     .menu.visible:not(.scrolled):hover .menu-toggle { color: #0a0a0a; }
     .menu.visible:not(.scrolled):hover .menu-nav a { color: #0a0a0a; }
     .menu.visible:not(.scrolled):hover .sound-btn { color: #0a0a0a; }
+    .menu.visible:not(.scrolled):hover .contact-btn { color: #0a0a0a; }
     .menu.visible:not(.scrolled):hover .nav-logo { filter: none; }
   }
 
@@ -224,6 +225,7 @@
   .menu.open .menu-toggle { color: #0a0a0a; }
   .menu.open .menu-nav a { color: #0a0a0a; }
   .menu.open .sound-btn { color: #0a0a0a; }
+  .menu.open .contact-btn { color: #0a0a0a; }
   .menu.open .nav-logo { filter: none; }
 
   /* Past landing — collapsed, hover to reveal */
@@ -244,6 +246,7 @@
   .menu.scrolled.near-top .menu-toggle { color: #0a0a0a; }
   .menu.scrolled.near-top .menu-nav a { color: #0a0a0a; }
   .menu.scrolled.near-top .sound-btn { color: #0a0a0a; }
+  .menu.scrolled.near-top .contact-btn { color: #0a0a0a; }
   .menu.scrolled.near-top .nav-logo { filter: none; }
 
   .menu.scrolled.open {
@@ -256,6 +259,7 @@
   .menu.scrolled.open .menu-toggle { color: #0a0a0a; }
   .menu.scrolled.open .menu-nav a { color: #0a0a0a; }
   .menu.scrolled.open .sound-btn { color: #0a0a0a; }
+  .menu.scrolled.open .contact-btn { color: #0a0a0a; }
   .menu.scrolled.open .nav-logo { filter: none; }
 
   /* ── Mobile navbar overrides ── */
@@ -270,7 +274,8 @@
       background: #fff;
     }
     .menu.scrolled .menu-toggle,
-    .menu.scrolled .sound-btn { color: #0a0a0a; }
+    .menu.scrolled .sound-btn,
+    .menu.scrolled .contact-btn { color: #0a0a0a; }
     .menu.scrolled .menu-nav a { color: #0a0a0a; }
     .menu.scrolled .nav-logo { filter: none; }
   }
@@ -356,6 +361,89 @@
   }
 
   .sound-btn:hover { opacity: 1; }
+
+  .contact-btn {
+    position: absolute;
+    right: 115px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: 'Timess', Georgia, "Times New Roman", Times, serif;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    color: #fff;
+    opacity: 0.75;
+    transition: opacity 0.2s ease, color 0.3s ease;
+    padding: 4px 0;
+  }
+
+  .contact-btn:hover { opacity: 1; }
+
+  @media (max-width: 600px) {
+    .contact-btn { display: none; }
+  }
+
+  /* ── Contact drawer ── */
+  .contact-drawer-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 44;
+    background: transparent;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .contact-drawer-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .contact-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 380px;
+    max-width: 90vw;
+    height: 100%;
+    background: #fff;
+    z-index: 45;
+    transform: translateX(100%);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 80px 40px 48px;
+    overflow-y: auto;
+    box-sizing: border-box;
+  }
+
+  .contact-drawer.open { transform: translateX(0); }
+
+  .contact-drawer-close {
+    position: absolute;
+    top: 28px;
+    right: 32px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: 'Timess', Georgia, "Times New Roman", Times, serif;
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    color: #0a0a0a;
+    opacity: 0.5;
+    transition: opacity 0.2s ease;
+    padding: 4px 0;
+  }
+
+  .contact-drawer-close:hover { opacity: 1; }
+
+  .contact-drawer-heading {
+    font-family: 'Timess', Georgia, "Times New Roman", Times, serif;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #999;
+    margin: 0 0 32px;
+  }
 
   /* ── About section ── */
   .about {
@@ -819,6 +907,7 @@
       <a href="https://bb6b62-2.myshopify.com/" target="_blank" rel="noopener">Shop</a>
       <a href="#contact">Contact</a>
       </nav>
+    <button class="contact-btn" id="contactBtn" aria-label="Open contact form">contact</button>
     <button class="sound-btn" id="soundBtn" aria-label="Turn sound on">sound on</button>
   </div>
 
@@ -1130,6 +1219,19 @@
   <footer style="text-align: center; padding: 24px 16px 40px; font-family: 'Timess', Georgia, 'Times New Roman', Times, serif; font-size: 11px; letter-spacing: 0.1em; color: #aaa; background: #fff; position: relative; z-index: 1;">
     &copy; COTC NYC LLC 2026
   </footer>
+
+  <!-- Contact drawer -->
+  <div class="contact-drawer-overlay" id="contactDrawerOverlay"></div>
+  <div class="contact-drawer" id="contactDrawer" role="dialog" aria-label="Contact">
+    <button class="contact-drawer-close" id="contactDrawerClose" aria-label="Close contact">close</button>
+    <p class="contact-drawer-heading">Contact</p>
+    <form class="contact-form" id="contactDrawerForm">
+      <input type="text" name="name" placeholder="Name" required>
+      <input type="email" name="email" placeholder="Email" required>
+      <textarea name="message" placeholder="Message" required></textarea>
+      <button type="submit">Send</button>
+    </form>
+  </div>
 
   <!-- Production modal -->
   <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true"></div>
@@ -1778,6 +1880,39 @@
 
       // Contact form — formatted mailto
       document.getElementById('contactForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name    = this.elements['name'].value.trim();
+        var email   = this.elements['email'].value.trim();
+        var message = this.elements['message'].value.trim();
+        var subject = encodeURIComponent('Message from ' + name);
+        var body    = encodeURIComponent(message);
+        window.location.href = 'mailto:childofthechurchproductions@gmail.com?subject=' + subject + '&body=' + body;
+      });
+
+      // Contact drawer
+      var contactBtn             = document.getElementById('contactBtn');
+      var contactDrawer          = document.getElementById('contactDrawer');
+      var contactDrawerOverlay   = document.getElementById('contactDrawerOverlay');
+      var contactDrawerClose     = document.getElementById('contactDrawerClose');
+
+      function openContactDrawer() {
+        contactDrawer.classList.add('open');
+        contactDrawerOverlay.classList.add('active');
+      }
+
+      function closeContactDrawer() {
+        contactDrawer.classList.remove('open');
+        contactDrawerOverlay.classList.remove('active');
+      }
+
+      contactBtn.addEventListener('click', function () {
+        contactDrawer.classList.contains('open') ? closeContactDrawer() : openContactDrawer();
+      });
+
+      contactDrawerClose.addEventListener('click', closeContactDrawer);
+      contactDrawerOverlay.addEventListener('click', closeContactDrawer);
+
+      document.getElementById('contactDrawerForm').addEventListener('submit', function (e) {
         e.preventDefault();
         var name    = this.elements['name'].value.trim();
         var email   = this.elements['email'].value.trim();
