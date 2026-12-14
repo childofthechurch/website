@@ -401,6 +401,58 @@
     .contact-btn { display: none; }
   }
 
+  /* Mobile-only contact expand in nav dropdown */
+  .menu-nav-contact-wrap { display: none; }
+
+  @media (max-width: 600px) {
+    .menu-nav-contact-wrap { display: block; }
+  }
+
+  .menu-nav-contact-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: 'Timess', Georgia, "Times New Roman", Times, serif;
+    font-size: 14px;
+    letter-spacing: 0.14em;
+    color: #0a0a0a;
+    padding: 0;
+    text-align: left;
+    opacity: 0.85;
+    transition: opacity 0.2s ease;
+  }
+
+  .menu-nav-contact-toggle:hover { opacity: 1; }
+
+  .menu-nav-contact-sub {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, margin-top 0.3s ease;
+    margin-top: 0;
+  }
+
+  .menu-nav-contact-sub.open {
+    max-height: 80px;
+    margin-top: 10px;
+  }
+
+  .menu-nav-contact-sub a {
+    font-family: 'Timess', Georgia, "Times New Roman", Times, serif;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: #0a0a0a;
+    text-decoration: none;
+    text-transform: none;
+    opacity: 0.6;
+    transition: opacity 0.2s ease;
+    padding-left: 12px;
+  }
+
+  .menu-nav-contact-sub a:hover { opacity: 1; }
+
   /* ── Contact drawer ── */
   .contact-drawer-overlay {
     position: fixed;
@@ -915,7 +967,14 @@
       <a href="#productions">Productions</a>
       <a href="#about-text">About</a>
       <a href="https://bb6b62-2.myshopify.com/" target="_blank" rel="noopener">Shop</a>
-      </nav>
+      <div class="menu-nav-contact-wrap">
+        <button class="menu-nav-contact-toggle" id="menuNavContactToggle">Contact</button>
+        <div class="menu-nav-contact-sub" id="menuNavContactSub">
+          <a href="mailto:childofthechurchproductions@gmail.com">childofthechurchproductions@gmail.com</a>
+          <a href="https://www.instagram.com/cotc_nyc/" target="_blank" rel="noopener">@cotc_nyc</a>
+        </div>
+      </div>
+    </nav>
     <button class="contact-btn" id="contactBtn" aria-label="Open contact form">Contact</button>
     <button class="sound-btn" id="soundBtn" aria-label="Turn sound on">Sound On</button>
   </div>
@@ -1286,7 +1345,21 @@
         var isOpen = menu.classList.toggle('open');
         toggle.setAttribute('aria-expanded', isOpen);
         toggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+        if (!isOpen) {
+          var sub = document.getElementById('menuNavContactSub');
+          if (sub) sub.classList.remove('open');
+        }
       });
+
+      // Mobile contact sub-toggle
+      var menuNavContactToggle = document.getElementById('menuNavContactToggle');
+      var menuNavContactSub    = document.getElementById('menuNavContactSub');
+      if (menuNavContactToggle) {
+        menuNavContactToggle.addEventListener('click', function (e) {
+          e.stopPropagation();
+          menuNavContactSub.classList.toggle('open');
+        });
+      }
 
       // Close menu when clicking outside
       document.addEventListener('click', function (e) {
